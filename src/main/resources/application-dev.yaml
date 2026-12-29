@@ -1,0 +1,11 @@
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    root: info
+    com.guet.netplanllm: debug
+    com.guet.netplanllm.mapper: debug
