@@ -9,6 +9,7 @@ public record Acl(String name, String deviceId, String interfaceName, Direction 
     public Acl {
         Objects.requireNonNull(name, "name");
         Objects.requireNonNull(deviceId, "deviceId");
+        Objects.requireNonNull(interfaceName, "interfaceName");
         Objects.requireNonNull(direction, "direction");
         Objects.requireNonNull(purpose, "purpose");
         rules = List.copyOf(rules);

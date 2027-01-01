@@ -71,7 +71,11 @@ public final class TopologyDesigner {
     }
 
     public static String sviName(SubnetAllocation subnet) {
-        return SVI_NAME_PREFIX + subnet.vlanId();
+        return sviName(subnet.vlanId());
+    }
+
+    public static String sviName(String vlanId) {
+        return SVI_NAME_PREFIX + vlanId;
     }
 
     public static String linkId(String fromDevice, String fromIf, String toDevice, String toIf) {

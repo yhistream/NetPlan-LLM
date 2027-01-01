@@ -2,6 +2,7 @@ package com.guet.netplanllm.algorithm.plan;
 
 import com.guet.netplanllm.algorithm.acl.Acl;
 import com.guet.netplanllm.algorithm.acl.AclAction;
+import com.guet.netplanllm.algorithm.acl.AclEvaluator;
 import com.guet.netplanllm.algorithm.acl.AclPlan;
 import com.guet.netplanllm.algorithm.acl.AclPurpose;
 import com.guet.netplanllm.algorithm.acl.AclRule;
@@ -69,8 +70,6 @@ public final class PlanAssembler {
     private static final int ACL_SEQ_STEP = 10;
 
     private static final String ACL_NAME_PREFIX = "ISO-";
-
-    private static final String ANY_PROTOCOL = "ip";
 
     private static final String NOTE_SEPARATOR = "；";
 
@@ -299,7 +298,7 @@ public final class PlanAssembler {
                 seq += ACL_SEQ_STEP;
             }
         }
-        rules.add(new AclRule(seq, AclAction.DENY, ANY_PROTOCOL, cidr(source), cidr(target), null,
+        rules.add(new AclRule(seq, AclAction.DENY, AclEvaluator.ANY_PROTOCOL, cidr(source), cidr(target), null,
                 "隔离 " + rule.from() + " 到 " + rule.to()));
         return new Acl(ACL_NAME_PREFIX + rule.from() + "-" + rule.to(), TopologyDesigner.PRIMARY_CORE_ID,
                 TopologyDesigner.sviName(source), Direction.IN, AclPurpose.ISOLATION, rules);
