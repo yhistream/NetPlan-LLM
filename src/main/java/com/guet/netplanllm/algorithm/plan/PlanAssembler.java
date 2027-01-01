@@ -178,7 +178,7 @@ public final class PlanAssembler {
         return declared > 0 ? declared : hostCount(deptName, spec) * SimulationConstants.DEFAULT_PER_HOST_MBPS;
     }
 
-    private static int ruleRate(InterconnectRule rule, RequirementSpec spec) {
+    public static int ruleRate(InterconnectRule rule, RequirementSpec spec) {
         return rule.bandwidthMbps() > 0
                 ? rule.bandwidthMbps()
                 : hostCount(rule.from(), spec) * SimulationConstants.DEFAULT_PER_HOST_MBPS;

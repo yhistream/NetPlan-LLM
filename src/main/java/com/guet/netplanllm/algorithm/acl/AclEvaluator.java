@@ -79,7 +79,7 @@ public final class AclEvaluator {
         }
     }
 
-    private static boolean portMatches(String dstPortRange, int dstPort) {
+    public static boolean portMatches(String dstPortRange, int dstPort) {
         if (dstPortRange == null || dstPortRange.isBlank()) {
             return true;
         }
