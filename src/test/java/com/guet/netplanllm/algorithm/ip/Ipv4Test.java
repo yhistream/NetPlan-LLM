@@ -29,6 +29,7 @@ class Ipv4Test {
         assertThrows(IllegalArgumentException.class, () -> Ipv4.parse("10.0.0.-1"));
         assertThrows(IllegalArgumentException.class, () -> Ipv4.parse("10.0.0.a"));
         assertThrows(IllegalArgumentException.class, () -> Ipv4.parse("10.0.0. 1"));
+        assertThrows(IllegalArgumentException.class, () -> Ipv4.parse("10.0.0.99999999999999999999"));
     }
 
     @Test

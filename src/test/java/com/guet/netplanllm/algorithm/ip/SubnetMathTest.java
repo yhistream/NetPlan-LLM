@@ -116,5 +116,6 @@ class SubnetMathTest {
         assertEquals(23, SubnetMath.prefixForHosts(254));
         assertThrows(IllegalArgumentException.class, () -> SubnetMath.prefixForHosts(0));
         assertThrows(IllegalArgumentException.class, () -> SubnetMath.prefixForHosts(-1));
+        assertThrows(IllegalArgumentException.class, () -> SubnetMath.prefixForHosts(Long.MAX_VALUE));
     }
 }

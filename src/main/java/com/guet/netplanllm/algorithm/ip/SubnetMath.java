@@ -49,8 +49,8 @@ public final class SubnetMath {
         return broadcastAddress(networkAddress, prefixLength) - 1;
     }
 
-    public static boolean contains(int networkAddress, int prefixLength, int address) {
-        return networkAddress(address, prefixLength) == networkAddress;
+    public static boolean contains(int network, int prefixLength, int address) {
+        return networkAddress(address, prefixLength) == network;
     }
 
     public static long alignUp(long value, long blockSize) {
