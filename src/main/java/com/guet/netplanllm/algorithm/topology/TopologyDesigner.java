@@ -70,6 +70,10 @@ public final class TopologyDesigner {
         return ACCESS_ID_PREFIX + subnet.vlanId();
     }
 
+    public static String sviName(SubnetAllocation subnet) {
+        return SVI_NAME_PREFIX + subnet.vlanId();
+    }
+
     public static String linkId(String fromDevice, String fromIf, String toDevice, String toIf) {
         return fromDevice + ":" + fromIf + "->" + toDevice + ":" + toIf;
     }
@@ -81,7 +85,7 @@ public final class TopologyDesigner {
             String coreId = coreIds.get(c);
             List<Interface> interfaces = new ArrayList<>();
             for (SubnetAllocation subnet : deptSubnets) {
-                interfaces.add(new Interface(SVI_NAME_PREFIX + subnet.vlanId(), subnet.gatewayIp(),
+                interfaces.add(new Interface(sviName(subnet), subnet.gatewayIp(),
                         maskText(subnet.prefixLength()), subnet.vlanId(), InterfaceRole.SVI, null, null));
             }
             for (int i = 0; i < deptSubnets.size(); i++) {
