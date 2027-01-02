@@ -26,6 +26,7 @@ class LinkQueueTest {
         assertFalse(result.dropped());
         assertEquals(TRANSMISSION_MS, result.departTimeMs(), TOLERANCE);
         assertEquals(0, result.queueLengthAtArrival());
+        assertEquals(0.0, result.queueingDelayMs(), TOLERANCE);
     }
 
     @Test
@@ -42,6 +43,9 @@ class LinkQueueTest {
         assertEquals(0, first.queueLengthAtArrival());
         assertEquals(1, second.queueLengthAtArrival());
         assertEquals(2, third.queueLengthAtArrival());
+        assertEquals(0.0, first.queueingDelayMs(), TOLERANCE);
+        assertEquals(TRANSMISSION_MS, second.queueingDelayMs(), TOLERANCE);
+        assertEquals(2 * TRANSMISSION_MS, third.queueingDelayMs(), TOLERANCE);
         assertEquals(2, queue.maxQueueLength());
         assertEquals(3 * TRANSMISSION_MS, queue.busyTimeMs(), TOLERANCE);
         assertEquals(3, queue.pendingPackets());
@@ -56,6 +60,7 @@ class LinkQueueTest {
 
         assertEquals(5 + TRANSMISSION_MS, result.departTimeMs(), TOLERANCE);
         assertEquals(0, result.queueLengthAtArrival());
+        assertEquals(0.0, result.queueingDelayMs(), TOLERANCE);
         assertEquals(TRANSMISSION_MS, result.departTimeMs() - 5, TOLERANCE);
     }
 

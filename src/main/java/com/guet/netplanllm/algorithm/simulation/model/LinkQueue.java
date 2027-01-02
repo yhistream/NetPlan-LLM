@@ -42,14 +42,15 @@ public final class LinkQueue {
         maxQueueLength = Math.max(maxQueueLength, queueLengthAtArrival);
         if (queueLengthAtArrival >= queueCapacityPackets) {
             droppedPackets++;
-            return new EnqueueResult(true, arriveTimeMs, queueLengthAtArrival);
+            return new EnqueueResult(true, arriveTimeMs, queueLengthAtArrival, 0.0);
         }
         double transmissionMs = transmissionDelayMs(packetSizeBytes);
-        double departTimeMs = Math.max(arriveTimeMs, nextFreeTimeMs) + transmissionMs;
+        double startTimeMs = Math.max(arriveTimeMs, nextFreeTimeMs);
+        double departTimeMs = startTimeMs + transmissionMs;
         nextFreeTimeMs = departTimeMs;
         busyTimeMs += transmissionMs;
         pending.addLast(departTimeMs);
-        return new EnqueueResult(false, departTimeMs, queueLengthAtArrival);
+        return new EnqueueResult(false, departTimeMs, queueLengthAtArrival, startTimeMs - arriveTimeMs);
     }
 
     public void pruneUntil(double simTimeMs) {
@@ -82,7 +83,9 @@ public final class LinkQueue {
         return packetSizeBytes * 8.0 / (bandwidthMbps * 1000.0);
     }
 
-    // 丢弃时 departTimeMs 取到达时刻，表示该包未占用链路、即刻被丢弃
-    public record EnqueueResult(boolean dropped, double departTimeMs, int queueLengthAtArrival) {
+    // 丢弃时 departTimeMs 取到达时刻，表示该包未占用链路、即刻被丢弃；
+    // queueingDelayMs 只含排队等待（不含本包自身的传输时延），丢包时为 0
+    public record EnqueueResult(boolean dropped, double departTimeMs, int queueLengthAtArrival,
+                                double queueingDelayMs) {
     }
 }

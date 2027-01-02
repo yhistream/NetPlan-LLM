@@ -1,5 +1,6 @@
 package com.guet.netplanllm.architecture;
 
+import com.guet.netplanllm.algorithm.simulation.SimulationEngine;
 import com.guet.netplanllm.algorithm.simulation.model.LinkQueue;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
@@ -51,7 +52,9 @@ class LayeringArchitectureTest {
     static final ArchRule algorithmClassesHaveOnlyFinalFields = classes()
             .that().resideInAPackage(ALGORITHM + "..")
             .and().areNotAssignableTo(LinkQueue.class)
+            .and().areNotAssignableTo(SimulationEngine.class)
             .should().haveOnlyFinalFields()
             .because("algorithm 包模型一律不可变（record 或 static 常量）；"
-                    + "唯一例外是引擎内部状态载体 LinkQueue，它不进任何 record、不对外暴露");
+                    + "例外只有两处引擎内部状态载体 LinkQueue 与 SimulationEngine，"
+                    + "它们不进任何 record、不对外暴露");
 }

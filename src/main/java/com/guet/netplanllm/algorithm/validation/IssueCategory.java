@@ -30,9 +30,8 @@ public enum IssueCategory {
 
     public boolean supports(IssueSource source) {
         return switch (this) {
-            case BOTTLENECK -> true;
-            case LATENCY -> source == IssueSource.SIMULATION;
-            default -> source == IssueSource.LOGICAL;
+            case ADDRESS -> source == IssueSource.LOGICAL;
+            default -> true;
         };
     }
 }
