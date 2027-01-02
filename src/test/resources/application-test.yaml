@@ -6,7 +6,7 @@ spring:
     locations: classpath:db/migration
   ai:
     openai:
-      api-key: ${LLM_API_KEY:integration-test-placeholder-key}
+      api-key: ${OPENROUTER_API_KEY:integration-test-placeholder-key}
 
 logging:
   level:
