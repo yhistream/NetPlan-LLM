@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:mysql://localhost:3306/netplan_llm_test?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  ai:
+    openai:
+      api-key: ${LLM_API_KEY:integration-test-placeholder-key}
+
+logging:
+  level:
+    com.guet.netplanllm.mapper: debug

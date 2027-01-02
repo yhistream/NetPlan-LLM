@@ -30,7 +30,7 @@ class LayeringArchitectureTest {
             .that().resideInAPackage(ALGORITHM + "..")
             .should().dependOnClassesThat().resideInAnyPackage(
                     ROOT + ".controller..", ROOT + ".service..", ROOT + ".mapper..",
-                    ROOT + ".entity..", ROOT + ".dto..", ROOT + ".common..")
+                    ROOT + ".entity..", ROOT + ".dto..", ROOT + ".common..", ROOT + ".config..")
             .because("依赖方向单向：algorithm 不依赖任何外层包");
 
     @ArchTest
